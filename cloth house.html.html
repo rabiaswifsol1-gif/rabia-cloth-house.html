@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8478b">
+<title>Rabia Cloth House</title>
+<style>
+:root{--p:#e8478b;--pd:#c2185b;--pl:#fde7f0;--pll:#fff5f9;--ink:#3b2030;--mut:#8f7683;--line:#f3d5e2}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f6dfe9;color:var(--ink);display:flex;justify-content:center}
+#app{position:relative;width:100%;max-width:440px;height:100dvh;background:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 40px rgba(194,24,91,.18)}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
+input{font:inherit;color:inherit}
+.top{background:var(--p);color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.top h1{font-size:18px;font-weight:700;flex:1}
+.top small{display:block;font-size:11px;font-weight:400;opacity:.9}
+.ib{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:18px;position:relative;display:flex;align-items:center;justify-content:center}
+.badge{position:absolute;top:-3px;right:-3px;background:#fff;color:var(--pd);font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.body{flex:1;overflow-y:auto;padding:12px 14px 20px;background:#fff}
+.search{margin:0 14px;position:relative;top:-1px}
+.sbar{background:var(--p);padding:0 14px 14px;flex-shrink:0}
+.sbar input{width:100%;border:0;border-radius:24px;padding:12px 16px 12px 42px;font-size:14px;outline:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23c2185b' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 15px center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:7px 14px;border-radius:18px;background:var(--pl);color:var(--pd);font-size:13px;font-weight:600;border:1px solid transparent}
+.chip.on{background:var(--p);color:#fff}
+.banner{border-radius:18px;padding:16px;color:#fff;background:linear-gradient(120deg,#e8478b,#f48fb1);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.banner b{font-size:18px;display:block}.banner span{font-size:12px;opacity:.95}.banner i{font-size:42px;font-style:normal}
+.sec{font-size:15px;font-weight:700;margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;text-align:left;display:block;width:100%;position:relative}
+.card .info{padding:8px 10px 10px}
+.card .nm{font-size:13px;font-weight:600;line-height:1.25;height:33px;overflow:hidden}
+.card .fb{font-size:11px;color:var(--mut);margin-top:2px}
+.card .pr{font-size:14px;font-weight:700;color:var(--pd);margin-top:4px}
+.add{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+.pic{width:100%;aspect-ratio:1/1.05;background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(0,0,0,.08)),var(--c);display:flex;align-items:center;justify-content:center;position:relative}
+.pic::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 5px,transparent 5px 11px)}
+.pic span{font-size:54px;position:relative;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.pic.big{aspect-ratio:1/.85;border-radius:0 0 26px 26px}.pic.big span{font-size:100px}
+.pic.sm{width:72px;height:72px;aspect-ratio:auto;border-radius:14px;flex-shrink:0;overflow:hidden}.pic.sm span{font-size:32px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}.empty i{font-size:56px;display:block;font-style:normal;margin-bottom:8px}
+.catrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--pll);text-align:left}
+.catrow .em{width:52px;height:52px;border-radius:14px;background:var(--p);display:flex;align-items:center;justify-content:center;font-size:28px}
+.catrow b{display:block;font-size:15px}.catrow span{font-size:12px;color:var(--mut)}.catrow .go{margin-left:auto;color:var(--p);font-size:20px}
+.det{padding:14px 16px 90px}
+.det h2{font-size:20px}.det .price{font-size:22px;font-weight:800;color:var(--pd);margin:4px 0 12px}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.row span{color:var(--mut)}
+.lbl{font-size:13px;font-weight:700;margin:14px 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.sz{min-width:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);font-size:13px;font-weight:600}
+.sz.on{border-color:var(--p);background:var(--p);color:#fff}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.dot.on{box-shadow:0 0 0 2.5px var(--p)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.qty button{width:34px;height:32px;font-size:18px;color:var(--pd)}.qty b{min-width:30px;text-align:center;font-size:14px}
+.bar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;z-index:5}
+.btn{flex:1;padding:13px;border-radius:24px;background:var(--p);color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 12px rgba(232,71,139,.35)}
+.btn.out{background:#fff;color:var(--pd);border:1.5px solid var(--p);box-shadow:none}
+.btn:active{transform:scale(.98)}
+.nav{display:flex;border-top:1px solid var(--line);background:#fff;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0)}
+.nav button{flex:1;padding:8px 0 7px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.nav button i{font-style:normal;font-size:21px;filter:grayscale(1) opacity(.7)}
+.nav button.on{color:var(--pd);font-weight:700}.nav button.on i{filter:none}
+.nav .badge{background:var(--p);color:#fff;left:55%;right:auto;top:2px}
+.item{display:flex;gap:12px;padding:10px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;align-items:center}
+.item .mid{flex:1;min-width:0}.item .mid b{font-size:14px;display:block}.item .mid small{color:var(--mut);font-size:12px}.item .mid .pr{color:var(--pd);font-weight:700;font-size:14px;margin-top:3px}
+.del{color:var(--mut);font-size:12px;text-decoration:underline;margin-top:4px;display:block}
+.sum{background:var(--pll);border-radius:16px;padding:12px 14px;margin-top:6px}
+.sum div{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.sum .t{font-weight:800;font-size:17px;color:var(--pd);border-top:1px dashed var(--p);margin-top:4px;padding-top:8px}
+.fld{margin-bottom:12px}.fld label{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
+.fld input,.fld textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font:inherit;outline:none;background:#fff}
+.fld input:focus,.fld textarea:focus{border-color:var(--p)}
+.err{color:#d32f2f;font-size:12px;margin-top:4px;display:none}.fld.bad .err{display:block}.fld.bad input,.fld.bad textarea{border-color:#d32f2f}
+.cod{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--p);background:var(--pll);border-radius:14px;font-weight:600;font-size:14px}
+.cod i{width:20px;height:20px;border-radius:50%;border:6px solid var(--p);background:#fff}
+.login{flex:1;overflow-y:auto;background:linear-gradient(180deg,var(--p) 0,var(--p) 34%,#fff 34%);display:flex;flex-direction:column}
+.logo{text-align:center;color:#fff;padding:44px 20px 0}.logo .c{width:84px;height:84px;border-radius:26px;background:#fff;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.logo h1{font-size:24px}.logo p{font-size:12px;margin-top:4px;opacity:.95}
+.lbox{margin:22px 18px;background:#fff;border-radius:22px;padding:20px 18px;box-shadow:0 6px 24px rgba(194,24,91,.18)}
+.lbox h2{font-size:18px;margin-bottom:14px}
+.link{display:block;text-align:center;margin-top:14px;color:var(--pd);font-weight:600;font-size:14px;width:100%}
+.ok{text-align:center;padding:50px 20px}.ok .big{font-size:72px}.ok h2{margin:10px 0 6px}.ok p{color:var(--mut);font-size:14px;margin-bottom:6px}
+.ok .id{display:inline-block;background:var(--pl);color:var(--pd);font-weight:700;padding:6px 14px;border-radius:14px;margin:8px 0 18px}
+.prof{text-align:center;padding:20px 0}.prof .av{width:84px;height:84px;border-radius:50%;background:var(--p);color:#fff;font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#3b2030;color:#fff;padding:10px 18px;border-radius:22px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+"use strict";
+var SHOP="Rabia Cloth House", SHOPID="rabiasheikh.456", DELIVERY=150;
+var CATS=[
+ {n:"Ladies Suit",e:"👗",d:"Lawn, Cotton, Khaddar, Chiffon"},
+ {n:"Gents Suit",e:"👔",d:"Wash & Wear, Cotton, Kurta Shalwar"},
+ {n:"Kids",e:"🧒",d:"Frocks, Kurtas, Suits"},
+ {n:"Dupatta",e:"🧣",d:"Chiffon, Silk, Net"},
+ {n:"Shawl",e:"🧥",d:"Pashmina, Wool, Karandi"}];
+var SZ={"Ladies Suit":["S","M","L","XL"],"Gents Suit":["38","40","42","44"],"Kids":["2-3 Y","4-5 Y","6-7 Y","8-9 Y"],"Dupatta":["Free Size"],"Shawl":["Free Size"]};
+var COL={pink:["Pink","#f06292"],white:["White","#f4eef1"],rose:["Rose","#e57395"],mint:["Mint","#80cbc4"],blue:["Blue","#7fa8e0"],lilac:["Lilac","#b79bd6"],black:["Black","#3b3b45"],gray:["Grey","#9aa0a6"],cream:["Cream","#efdcb8"],maroon:["Maroon","#9c2b52"],yellow:["Yellow","#f4cf5a"],green:["Green","#6aa981"]};
+function P(id,n,c,f,pr,e,cols){return{id:id,n:n,c:c,f:f,p:pr,e:e,cols:cols.map(function(k){return COL[k]})}}
+var PRODUCTS=[
+ P(1,"Floral Lawn 3-Piece","Ladies Suit","Lawn",3200,"👗",["pink","white","mint"]),
+ P(2,"Embroidered Chiffon Suit","Ladies Suit","Chiffon",5800,"👗",["rose","lilac","cream"]),
+ P(3,"Khaddar Winter Suit","Ladies Suit","Khaddar",4200,"👗",["maroon","blue","gray"]),
+ P(4,"Wash & Wear Suit","Gents Suit","Wash & Wear",3600,"👔",["gray","black","cream"]),
+ P(5,"Cotton Kurta Shalwar","Gents Suit","Cotton",2900,"👔",["white","blue","cream"]),
+ P(6,"Boski Premium Suit","Gents Suit","Boski",6500,"👔",["cream","white","black"]),
+ P(7,"Kids Party Frock","Kids","Net & Cotton",1800,"👧",["pink","lilac","yellow"]),
+ P(8,"Kids Kurta Pajama","Kids","Cotton",1500,"👦",["blue","white","green"]),
+ P(9,"Chiffon Dupatta","Dupatta","Chiffon",950,"🧣",["pink","mint","lilac","white"]),
+ P(10,"Silk Embroidered Dupatta","Dupatta","Silk",1700,"🧣",["rose","maroon","cream"]),
+ P(11,"Pashmina Shawl","Shawl","Pashmina",3800,"🧥",["pink","cream","gray"]),
+ P(12,"Karandi Wool Shawl","Shawl","Wool",2600,"🧥",["maroon","black","blue"])];
+
+var S={screen:"login",cat:"All",q:"",prod:null,size:null,col:0,qty:1,cart:[],user:null,order:null,errs:{},form:{name:"",phone:"",addr:""}};
+var app=document.getElementById("app"),toastT;
+
+function load(){try{var u=localStorage.getItem("rch_user"),c=localStorage.getItem("rch_cart");if(u)S.user=JSON.parse(u);if(c)S.cart=JSON.parse(c)||[];}catch(e){}}
+function save(){try{localStorage.setItem("rch_cart",JSON.stringify(S.cart));if(S.user)localStorage.setItem("rch_user",JSON.stringify(S.user));else localStorage.removeItem("rch_user");}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pkr(n){return "PKR "+Number(n).toLocaleString("en-US")}
+function prod(id){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===id)return PRODUCTS[i];return null}
+function count(){return S.cart.reduce(function(a,i){return a+i.q},0)}
+function subtotal(){return S.cart.reduce(function(a,i){var p=prod(i.id);return a+(p?p.p*i.q:0)},0)}
+function pic(p,hex,cls){return '<div class="pic '+(cls||"")+'" style="--c:'+hex+'"><span>'+p.e+'</span></div>'}
+function toast(m){var t=document.getElementById("toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},1800)}
+function go(s){S.screen=s;render();var b=document.querySelector(".body");if(b)b.scrollTop=0}
+
+function filtered(){var q=S.q.trim().toLowerCase();return PRODUCTS.filter(function(p){
+ return(S.cat==="All"||p.c===S.cat)&&(!q||(p.n+" "+p.f+" "+p.c).toLowerCase().indexOf(q)>-1)})}
+function gridHTML(){var l=filtered();if(!l.length)return '<div class="empty"><i>🔍</i>Koi kapra nahi mila.<br>Dusra naam ya category try karein.</div>';
+ return '<div class="grid">'+l.map(function(p){return '<div class="card" data-act="open" data-id="'+p.id+'">'+pic(p,p.cols[0][1])+
+ '<div class="info"><div class="nm">'+esc(p.n)+'</div><div class="fb">'+esc(p.f)+'</div><div class="pr">'+pkr(p.p)+'</div></div><button class="add" data-act="quick" data-id="'+p.id+'" aria-label="Add to cart">+</button></div>'}).join("")+'</div>'}
+
+function topbar(title,sub,back){return '<div class="top">'+(back?'<button class="ib" data-act="back" aria-label="Back">←</button>':'')+'<h1>'+title+(sub?'<small>'+sub+'</small>':'')+'</h1><button class="ib" data-act="nav" data-to="cart" aria-label="Cart">🛒'+(count()?'<span class="badge">'+count()+'</span>':'')+'</button></div>'}
+function nav(){var t=[["home","🏠","Home"],["cats","🗂️","Categories"],["cart","🛍️","Cart"],["acct","👤","Account"]];
+ return '<div class="nav">'+t.map(function(x){return '<button data-act="nav" data-to="'+x[0]+'" class="'+(S.screen===x[0]?"on":"")+'"><i>'+x[1]+'</i>'+x[2]+(x[0]==="cart"&&count()?'<span class="badge">'+count()+'</span>':'')+'</button>'}).join("")+'</div>'}
+
+function vLogin(){return '<div class="login"><div class="logo"><div class="c">🌸</div><h1>'+SHOP+'</h1><p>Shop ID: '+SHOPID+'</p></div>'+
+ '<div class="lbox"><h2>Login karein</h2>'+
+ fld("lname","Aapka Naam","text","Rabia",S.errs.lname,"Naam likhein")+
+ fld("lphone","Mobile Number","tel","03XXXXXXXXX",S.errs.lphone,"Sahi number likhein (03XXXXXXXXX)")+
+ fld("lpass","Password","password","Kam az kam 4 harf",S.errs.lpass,"Password kam az kam 4 harf ka ho")+
+ '<button class="btn" style="width:100%" data-act="login">Login</button>'+
+ '<button class="link" data-act="guest">Guest ke taur par dekhein</button></div></div>'}
+function fld(id,label,type,ph,bad,msg,val){return '<div class="fld'+(bad?' bad':'')+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+ph+'" value="'+esc(val||"")+'" autocomplete="off"><div class="err">'+msg+'</div></div>'}
+
+function vHome(){var h=S.user?"Assalam o Alaikum, "+esc(S.user.name):"Assalam o Alaikum";
+ var chips=["All"].concat(CATS.map(function(c){return c.n}));
+ return topbar(SHOP,h)+'<div class="sbar"><input id="search" type="search" placeholder="Kapra search karein..." value="'+esc(S.q)+'"></div><div class="body">'+
+ '<div class="chips">'+chips.map(function(c){return '<button class="chip'+(S.cat===c?" on":"")+'" data-act="cat" data-c="'+c+'">'+c+'</button>'}).join("")+'</div>'+
+ '<div class="banner"><div><b>Winter Sale 20% Off</b><span>Chuninda suits aur shawls par</span></div><i>🎀</i></div>'+
+ '<div class="sec">'+(S.cat==="All"?"Saare Kapre":S.cat)+'</div><div id="grid">'+gridHTML()+'</div></div>'+nav()}
+
+function vCats(){return topbar("Categories","Apni pasand ki category chunein")+'<div class="body">'+CATS.map(function(c){
+ var n=PRODUCTS.filter(function(p){return p.c===c.n}).length;
+ return '<button class="catrow" data-act="pickcat" data-c="'+c.n+'"><div class="em">'+c.e+'</div><div><b>'+c.n+'</b><span>'+n+' items • '+c.d+'</span></div><span class="go">›</span></button>'}).join("")+'</div>'+nav()}
+
+function vDetail(){var p=S.prod,c=p.cols[S.col];
+ return '<div class="top"><button class="ib" data-act="back" aria-label="Back">←</button><h1>Product Detail</h1><button class="ib" data-act="nav" data-to="cart">🛒'+(count()?'<span class="badge">'+count()+'</span>':'')+'</button></div>'+
+ '<div class="body" style="padding:0">'+pic(p,c[1],"big")+'<div class="det"><h2>'+esc(p.n)+'</h2><div class="price">'+pkr(p.p)+'</div>'+
+ '<div class="row"><span>Kapra (Fabric)</span><b>'+esc(p.f)+'</b></div><div class="row"><span>Category</span><b>'+p.c+'</b></div>'+
+ '<div class="lbl">Size</div><div class="opts">'+SZ[p.c].map(function(z){return '<button class="sz'+(S.size===z?" on":"")+'" data-act="size" data-v="'+z+'">'+z+'</button>'}).join("")+'</div>'+
+ '<div class="lbl">Color: '+c[0]+'</div><div class="opts">'+p.cols.map(function(k,i){return '<button class="dot'+(i===S.col?" on":"")+'" style="background:'+k[1]+'" data-act="color" data-v="'+i+'" aria-label="'+k[0]+'"></button>'}).join("")+'</div>'+
+ '<div class="lbl">Quantity</div><div class="qty"><button data-act="dq">−</button><b>'+S.qty+'</b><button data-act="iq">+</button></div></div></div>'+
+ '<div class="bar"><button class="btn out" data-act="addcart">Add to Cart</button><button class="btn" data-act="buynow">Buy Now</button></div>'}
+
+function vCart(){var b;
+ if(!S.cart.length)b='<div class="empty"><i>🛍️</i>Aapka cart khali hai.<br>Kuch pyare kapre add karein!<button class="btn" style="margin-top:16px;width:70%" data-act="nav" data-to="home">Shopping shuru karein</button></div>';
+ else{var s=subtotal();b=S.cart.map(function(it,i){var p=prod(it.id);if(!p)return"";return '<div class="item">'+pic(p,p.cols[it.c][1],"sm")+'<div class="mid"><b>'+esc(p.n)+'</b><small>'+it.s+' • '+p.cols[it.c][0]+'</small><div class="pr">'+pkr(p.p*it.q)+'</div><button class="del" data-act="rm" data-i="'+i+'">Hatayein</button></div>'+
+  '<div class="qty"><button data-act="cm" data-i="'+i+'">−</button><b>'+it.q+'</b><button data-act="cp" data-i="'+i+'">+</button></div></div>'}).join("")+
+  '<div class="sum"><div><span>Subtotal</span><span>'+pkr(s)+'</span></div><div><span>Delivery</span><span>'+pkr(DELIVERY)+'</span></div><div class="t"><span>Total Price</span><span>'+pkr(s+DELIVERY)+'</span></div></div>'+
+  '<button class="btn" style="width:100%;margin-top:14px" data-act="tocheckout">Checkout karein</button>'}
+ return topbar("My Cart",count()+" items")+'<div class="body">'+b+'</div>'+nav()}
+
+function vCheckout(){var f=S.form,e=S.errs;
+ return '<div class="top"><button class="ib" data-act="back">←</button><h1>Checkout</h1></div><div class="body">'+
+ fld("cname","Naam","text","Poora naam",e.cname,"Naam likhein",f.name)+fld("cphone","Mobile Number","tel","03XXXXXXXXX",e.cphone,"Sahi number likhein (03XXXXXXXXX)",f.phone)+
+ '<div class="fld'+(e.caddr?' bad':'')+'"><label for="caddr">Poora Address</label><textarea id="caddr" rows="3" placeholder="Ghar number, gali, mohalla, shehar">'+esc(f.addr)+'</textarea><div class="err">Poora address likhein</div></div>'+
+ '<div class="lbl">Payment</div><div class="cod"><i></i>Cash on Delivery</div>'+
+ '<div class="sum" style="margin-top:14px"><div><span>Subtotal</span><span>'+pkr(subtotal())+'</span></div><div><span>Delivery</span><span>'+pkr(DELIVERY)+'</span></div><div class="t"><span>Total</span><span>'+pkr(subtotal()+DELIVERY)+'</span></div></div>'+
+ '<button class="btn" style="width:100%;margin-top:14px" data-act="place">Order Place karein</button></div>'}
+
+function vDone(){return '<div class="body"><div class="ok"><div class="big">🎉</div><h2>Order ho gaya!</h2><p>Shukriya, '+esc(S.order.name)+'. Hum jald aap se rabta karenge.</p><div class="id">Order # '+S.order.id+'</div><p>Total: <b>'+pkr(S.order.total)+'</b> (Cash on Delivery)</p><button class="btn" style="width:100%;margin-top:14px" data-act="nav" data-to="home">Wapas Home</button></div></div>'}
+
+function vAcct(){var u=S.user;
+ return topbar("Account",SHOPID)+'<div class="body"><div class="prof"><div class="av">'+(u?esc(u.name.charAt(0).toUpperCase()):"🌸")+'</div><b>'+(u?esc(u.name):"Guest")+'</b><div style="color:var(--mut);font-size:13px;margin-top:3px">'+(u?esc(u.phone):"Login nahi kiya")+'</div></div>'+
+ '<div class="row"><span>Shop</span><b>'+SHOP+'</b></div><div class="row"><span>Shop ID</span><b>'+SHOPID+'</b></div><div class="row"><span>Cart items</span><b>'+count()+'</b></div>'+
+ '<button class="btn'+(u?' out':'')+'" style="width:100%;margin-top:18px" data-act="'+(u?"logout":"gologin")+'">'+(u?"Logout":"Login karein")+'</button></div>'+nav()}
+
+function render(){var v={login:vLogin,home:vHome,cats:vCats,detail:vDetail,cart:vCart,checkout:vCheckout,done:vDone,acct:vAcct}[S.screen]();
+ app.innerHTML=v+'<div class="toast" id="toast"></div>'}
+
+function addItem(p,size,ci,q){var f=null;S.cart.forEach(function(i){if(i.id===p.id&&i.s===size&&i.c===ci)f=i});
+ if(f)f.q+=q;else S.cart.push({id:p.id,s:size,c:ci,q:q});save()}
+function val(id){var el=document.getElementById(id);return el?el.value.trim():""}
+function phoneOk(v){return /^03\d{9}$/.test(v.replace(/[\s-]/g,""))}
+
+var back="home";
+app.addEventListener("click",function(ev){
+ var el=ev.target.closest("[data-act]");if(!el)return;var a=el.getAttribute("data-act"),d=el.dataset;
+ if(a==="quick"){ev.stopPropagation();var p=prod(+d.id);addItem(p,SZ[p.c][0],0,1);render();toast("Cart me add ho gaya ✓");return}
+ if(a==="open"){S.prod=prod(+d.id);S.size=SZ[S.prod.c][0];S.col=0;S.qty=1;back=S.screen;go("detail");return}
+ switch(a){
+  case "login":S.errs={};var n=val("lname"),ph=val("lphone"),pw=val("lpass");
+   if(!n)S.errs.lname=1;if(!phoneOk(ph))S.errs.lphone=1;if(pw.length<4)S.errs.lpass=1;
+   if(Object.keys(S.errs).length){render();var x=document.getElementById("lname");if(x){x.value=n;document.getElementById("lphone").value=ph;document.getElementById("lpass").value=pw}return}
+   S.user={name:n,phone:ph};save();go("home");toast("Khush aamdeed, "+n+"!");break;
+  case "guest":go("home");break;
+  case "gologin":S.errs={};go("login");break;
+  case "logout":S.user=null;save();S.errs={};go("login");break;
+  case "nav":go(d.to);break;
+  case "back":go(S.screen==="checkout"?"cart":back||"home");break;
+  case "cat":S.cat=d.c;render();break;
+  case "pickcat":S.cat=d.c;S.q="";go("home");break;
+  case "size":S.size=d.v;render();break;
+  case "color":S.col=+d.v;render();break;
+  case "iq":S.qty=Math.min(10,S.qty+1);render();break;
+  case "dq":S.qty=Math.max(1,S.qty-1);render();break;
+  case "addcart":addItem(S.prod,S.size,S.col,S.qty);render();toast("Cart me add ho gaya ✓");break;
+  case "buynow":addItem(S.prod,S.size,S.col,S.qty);go("cart");break;
+  case "cp":S.cart[+d.i].q=Math.min(10,S.cart[+d.i].q+1);save();render();break;
+  case "cm":var it=S.cart[+d.i];if(it.q>1)it.q--;else S.cart.splice(+d.i,1);save();render();break;
+  case "rm":S.cart.splice(+d.i,1);save();render();toast("Hata diya");break;
+  case "tocheckout":S.errs={};if(S.user){S.form.name=S.form.name||S.user.name;S.form.phone=S.form.phone||S.user.phone}go("checkout");break;
+  case "place":S.form={name:val("cname"),phone:val("cphone"),addr:val("caddr")};S.errs={};
+   if(!S.form.name)S.errs.cname=1;if(!phoneOk(S.form.phone))S.errs.cphone=1;if(S.form.addr.length<10)S.errs.caddr=1;
+   if(Object.keys(S.errs).length){render();toast("Form theek se bharein");return}
+   S.order={id:"RCH"+String(Date.now()).slice(-6),name:S.form.name,total:subtotal()+DELIVERY};S.cart=[];save();go("done");break;
+ }
+});
+app.addEventListener("input",function(ev){
+ if(ev.target.id==="search"){S.q=ev.target.value;var g=document.getElementById("grid");if(g)g.innerHTML=gridHTML()}
+});
+load();S.screen=S.user?"home":"login";render();
+})();
+</script>
+</body>
+</html>
